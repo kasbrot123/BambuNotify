@@ -19,17 +19,31 @@ Lightweight Python script (optionally packaged as a Docker container) that monit
 
 ```text
 BambuNotify/
-├── bambu_notify.py
-├── Dockerfile
-├── docker-compose.yml
-├── .env.example
+├── bambu_printjob_notify.py
 ├── .gitignore
-└── README.md
+├── README.md
+└── docker/
+    ├── bambu_notify.py
+    ├── Dockerfile
+    ├── docker-compose.yml
+    └── .env.example
 ```
 
 ## Setup & Usage
 
-### Option A: With Docker (Recommended for Continuous Operation)
+### Option A: Run Directly with Python (Recommended with systemd for Continuous Operation)
+
+1. Install the required dependency:
+   ```bash
+   pip install paho-mqtt
+   ```
+2. Fill in your variables and start the script:
+   ```bash
+   python -u bambu_printjob_notify.py
+
+   ```
+
+### Option B: With Docker
 
 1. Clone the repository and navigate into the project directory:
    ```bash
@@ -49,16 +63,6 @@ BambuNotify/
    docker compose logs -f
    ```
 
-### Option B: Run Directly with Python
-
-1. Install the required dependency:
-   ```bash
-   pip install paho-mqtt
-   ```
-2. Export your environment variables (or load `.env`) and start the script:
-   ```bash
-   python -u bambu_notify.py
-   ```
 
 ## Notes
 
